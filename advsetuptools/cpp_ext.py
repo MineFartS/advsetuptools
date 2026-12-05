@@ -1,7 +1,11 @@
+from typing import TYPE_CHECKING
 from typing import Literal
 from sys import platform
 from pathlib import Path
 import setuptools as st
+
+if TYPE_CHECKING:
+    from .cpp_lib import cpp_lib
 
 #========================================================
 
@@ -34,6 +38,10 @@ _include_dirs: list[str] = [
 
 #========================================================
 
+_cpp_libs: list['cpp_lib'] = []
+
+#========================================================
+
 class cpp_ext:
 
     def __init__(self,
@@ -45,6 +53,7 @@ class cpp_ext:
         sources: list[str] = [],
         extra_link_args: list[str] = [],
         extra_compile_args: list[str] = [],
+        cpp_libs: list['cpp_lib'] = [],
     ) -> None:
 
         self.cpp_path = Path(cpp_path)
@@ -80,6 +89,11 @@ class cpp_ext:
             *_extra_compile_args,
         ]
 
+        self.cpp_libs = [
+            *cpp_libs,
+            *_cpp_libs,
+        ]
+
     def glob(self, *pats:str) -> list[str]:
         paths: list[Path] = []
         for pat in pats:
@@ -87,6 +101,10 @@ class cpp_ext:
         return [p.as_posix() for p in paths]
 
     def build(self) -> st.Extension:
+
+        for lib in self.cpp_libs:
+            lib.run(self)
+
         return st.Extension(
             name = self.name,
             language = 'c++',
