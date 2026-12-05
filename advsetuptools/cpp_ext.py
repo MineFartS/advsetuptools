@@ -2,7 +2,6 @@ from typing import Literal
 from sys import platform
 from pathlib import Path
 import setuptools as st
-from glob import glob
 
 #========================================================
 
@@ -35,7 +34,7 @@ _include_dirs: list[str] = [
 
 #========================================================
 
-class cpp_ext(st.Extension):
+class cpp_ext:
 
     def __init__(self,
         cpp_path: str|Path,
@@ -48,28 +47,55 @@ class cpp_ext(st.Extension):
         extra_compile_args: list[str] = [],
     ) -> None:
 
+        self.cpp_path = Path(cpp_path)
+        self.root = self.cpp_path.parent
+        
         self.platforms = platforms
+        
+        self.name = self.cpp_path.as_posix().rsplit('.', 1)[0].replace('/', '.')
+        
+        self.extra_objects = [
+            *extra_objects,
+            *_extra_objects,
+        ]
 
-        if not isinstance(cpp_path, Path):
-            cpp_path = Path(cpp_path)
+        self.include_dirs = [
+            self.root.as_posix(),
+            *include_dirs,
+            *_include_dirs,
+        ]
 
-        super().__init__(
+        self.sources = [
+            self.cpp_path.as_posix(), 
+            *sources,
+        ]
 
-            name = cpp_path.as_posix().rsplit('.', 1)[0].replace('/', '.'),
+        self.extra_link_args = [
+            *extra_link_args,
+            *_extra_link_args,
+        ]
 
-            sources = [cpp_path.as_posix()] + sources,
+        self.extra_compile_args = [
+            *extra_compile_args,
+            *_extra_compile_args,
+        ]
 
-            include_dirs = [cpp_path.parent.as_posix()] + include_dirs + _include_dirs,
+    def glob(self, *pats:str) -> list[str]:
+        paths: list[Path] = []
+        for pat in pats:
+            paths += self.root.glob(pat)
+        return [p.as_posix() for p in paths]
 
-            extra_compile_args = extra_compile_args + _extra_compile_args,
-            extra_link_args = extra_link_args + _extra_link_args,
-            extra_objects = _extra_objects,
+    def build(self) -> st.Extension:
+        return st.Extension(
+            name = self.name,
             language = 'c++',
-
+            extra_objects = self.glob(*self.extra_objects),
+            include_dirs = self.include_dirs,
+            sources = self.sources,
+            extra_link_args = self.extra_link_args,
+            extra_compile_args = self.extra_compile_args,           
         )
-
-        for pat in extra_objects:
-            self.extra_objects += glob(pat)
 
     def __bool__(self) -> bool:
         return platform in self.platforms
