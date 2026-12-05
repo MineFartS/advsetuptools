@@ -1,5 +1,6 @@
 from setuptools.command.build import (build as _build)
 from setuptools import (setup as _setup)
+from sphinx.errors import ConfigError
 from .build_ext import build_ext
 from .cpp_ext import cpp_ext
 from .sphinx import Sphinx
@@ -12,7 +13,10 @@ __all__ = [
 class build(_build):
     def run(self) -> None:
         super().run()
-        Sphinx('.', True).build()
+        try:
+            Sphinx('.', True).build()
+        except ConfigError as e:
+            print(e)
 
 def setup(*ext_modules:cpp_ext):
     return _setup(
