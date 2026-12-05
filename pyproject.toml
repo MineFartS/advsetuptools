@@ -4,7 +4,6 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "advsetuptools"
-version = "v0"
 requires-python = ">=3.12"
 dependencies = [
     "setuptools==84.2.1",
@@ -14,6 +13,7 @@ dependencies = [
     "sphinx-autodoc2; python_version <= '3.13'",
     "sphinx-autodoc2 @ git+https://github.com/MineFartS/sphinx-autodoc2 ; python_version >= '3.14'",
 ]
+dynamic = ["version",]
 
 [tool.setuptools]
 include-package-data = true
