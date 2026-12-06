@@ -36,6 +36,12 @@ _cpp_libs: list['cpp_lib'] = []
 
 #========================================================
 
+def glob2(root:Path, pats:list[str]) -> list[str]:
+    paths: list[Path] = []
+    for pat in pats:
+        paths += root.glob(pat)
+    return [p.as_posix() for p in paths]
+
 class cpp_ext:
 
     def __init__(self,
@@ -46,7 +52,6 @@ class cpp_ext:
         kw = deepcopy(defkw)
 
         cpp_path = Path(cpp_path)
-        self.root = cpp_path.parent
         
         self.name = cpp_path.as_posix().rsplit('.', 1)[0].replace('/', '.')
 
@@ -57,19 +62,13 @@ class cpp_ext:
         for lib in chain(_cpp_libs, cpp_libs):
             lib.run(kw)
 
-        kw['extra_objects'] = self.glob(*kw['extra_objects'])
+        kw['extra_objects'] = glob2(cpp_path.parent, kw['extra_objects'])
 
         self.ext = st.Extension(
             name = self.name,
             language = 'c++',
             **kw
         )
-
-    def glob(self, *pats:str) -> list[str]:
-        paths: list[Path] = []
-        for pat in pats:
-            paths += self.root.glob(pat)
-        return [p.as_posix() for p in paths]
 
 #========================================================
 
