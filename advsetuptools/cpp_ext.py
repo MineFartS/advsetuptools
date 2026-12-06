@@ -1,6 +1,5 @@
 from collections import defaultdict
 from typing import TYPE_CHECKING
-from itertools import chain
 from copy import deepcopy
 from sys import platform
 from pathlib import Path
@@ -32,10 +31,6 @@ defkw['include_dirs'] = [
 
 #========================================================
 
-_cpp_libs: list['cpp_lib'] = []
-
-#========================================================
-
 def glob2(root:Path, pats:list[str]) -> list[str]:
     paths: list[Path] = []
     for pat in pats:
@@ -46,7 +41,7 @@ class cpp_ext(st.Extension):
 
     def __init__(self,
         cpp_path: str|Path,
-        cpp_libs: list['cpp_lib'] = [],
+        *cpp_libs: 'cpp_lib',
     ) -> None:
 
         kw = deepcopy(defkw)
@@ -59,7 +54,7 @@ class cpp_ext(st.Extension):
 
         kw['sources'] += cpp_path.as_posix(),
 
-        for lib in chain(_cpp_libs, cpp_libs):
+        for lib in cpp_libs:
             lib.run(kw)
 
         kw['extra_objects'] = glob2(cpp_path.parent, kw['extra_objects'])

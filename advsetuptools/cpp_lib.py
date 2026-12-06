@@ -31,7 +31,7 @@ class cpp_lib:
 
     ext = cpp_ext(
         "mypkg/my_ext.cpp",
-        cpp_libs=[hwinfo_lib],
+        hwinfo_lib,
     )
 
     setup(ext)

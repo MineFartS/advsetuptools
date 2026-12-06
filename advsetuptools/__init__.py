@@ -10,7 +10,6 @@ from .sphinx import Sphinx
 from .utils import at_path
 
 from .cpp_ext import (
-    _cpp_libs as cpp_libs,
     defkw as cpp_lib_defkw,
     PYBIND11,
 )
@@ -25,7 +24,6 @@ __all__ = [
     "cpp_ext",
     "cpp_lib",
     "Sphinx",
-    "cpp_libs",
     "cpp_lib_defkw",
     "PYBIND11",
 ]
