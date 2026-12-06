@@ -1,8 +1,10 @@
 from contextlib import contextmanager, chdir
 from importlib import (metadata as md)
 from subprocess import check_call
+from mypy import (stubgen as sg)
 from unittest.mock import patch
 from sys import executable
+from os import environ
 import sys
 
 __all__ = [
@@ -40,4 +42,12 @@ class shell:
         result = main(args)
         if result != 0:
             raise RuntimeError(f'{result=}')
+
+    @staticmethod
+    def stubgen(*args: str) -> None:
+        environ["STUBGEN"] = "1"
+        try:
+            sg.generate_stubs(sg.parse_options(args))
+        finally:
+            environ.pop("STUBGEN", None)
 
