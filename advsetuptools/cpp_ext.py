@@ -35,7 +35,7 @@ _cpp_libs: list['cpp_lib'] = []
 
 #========================================================
 
-class cpp_ext:
+class cpp_ext(st.Extension):
 
     def __init__(self,
         cpp_path: str|Path,
@@ -84,18 +84,10 @@ class cpp_ext:
             *_cpp_libs,
         ]
 
-    def glob(self, *pats:str) -> list[str]:
-        paths: list[Path] = []
-        for pat in pats:
-            paths += self.root.glob(pat)
-        return [p.as_posix() for p in paths]
-
-    def build(self) -> st.Extension:
-
         for lib in self.cpp_libs:
             lib.run(self)
 
-        return st.Extension(
+        super().__init__(
             name = self.name,
             language = 'c++',
             extra_objects = self.glob(*self.extra_objects),
@@ -104,6 +96,12 @@ class cpp_ext:
             extra_link_args = self.extra_link_args,
             extra_compile_args = self.extra_compile_args,           
         )
+
+    def glob(self, *pats:str) -> list[str]:
+        paths: list[Path] = []
+        for pat in pats:
+            paths += self.root.glob(pat)
+        return [p.as_posix() for p in paths]
 
 #========================================================
 
