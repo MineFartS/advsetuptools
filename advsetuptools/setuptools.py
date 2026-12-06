@@ -24,7 +24,7 @@ def setup(*ext_modules:cpp_ext):
             'build_ext': build_ext,
             'build': build,
         },
-        ext_modules = [em.ext for em in ext_modules],
+        ext_modules = list(ext_modules),
         version = date.today().isoformat().replace('-', '.'),
     )
 

@@ -42,7 +42,7 @@ def glob2(root:Path, pats:list[str]) -> list[str]:
         paths += root.glob(pat)
     return [p.as_posix() for p in paths]
 
-class cpp_ext:
+class cpp_ext(st.Extension):
 
     def __init__(self,
         cpp_path: str|Path,
@@ -64,7 +64,7 @@ class cpp_ext:
 
         kw['extra_objects'] = glob2(cpp_path.parent, kw['extra_objects'])
 
-        self.ext = st.Extension(
+        super().__init__(
             name = self.name,
             language = 'c++',
             **kw
