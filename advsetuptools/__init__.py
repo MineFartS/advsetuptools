@@ -1,13 +1,13 @@
 #============================================================================================
 # Exports
 
-from .utils import at_path, is_pkg_installed, shell
+from .utils import at_path, is_pkg_installed
 from .git import update_submodule
 from .setuptools import setup
 from .cpp_ext import cpp_ext
 from .cpp_lib import cpp_lib
 from .sphinx import Sphinx
-from .utils import at_path
+from . import shell
 
 from .cpp_ext import (
     defkw as cpp_lib_defkw,
@@ -17,13 +17,12 @@ from .cpp_ext import (
 __all__ = [
     "at_path",
     "is_pkg_installed",
-    "shell",
     "update_submodule",
-    "at_path",
     "setup",
     "cpp_ext",
     "cpp_lib",
     "Sphinx",
+    "shell",
     "cpp_lib_defkw",
     "PYBIND11",
 ]

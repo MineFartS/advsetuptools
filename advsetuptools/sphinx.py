@@ -2,8 +2,8 @@ from sphinx.application import Sphinx as _Sphinx
 from ghp_import import ghp_import
 from datetime import datetime
 from pathlib import Path
-from .utils import shell
 import tomllib as toml
+from . import shell
 
 __all__ = [
     "Sphinx",

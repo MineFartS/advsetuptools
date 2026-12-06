@@ -1,7 +1,7 @@
 from setuptools.command.build_ext import (build_ext as __build_ext)
 from setuptools.extension import Extension
 from .utils import at_path
-from .utils import shell
+from . import shell
 
 __all__ = [
     "build_ext",

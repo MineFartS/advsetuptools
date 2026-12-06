@@ -1,4 +1,4 @@
-from .utils import shell
+from . import shell
 
 __all__ = [
     "update_submodule",
