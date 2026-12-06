@@ -1,6 +1,5 @@
 from setuptools.command.build_ext import (build_ext as __build_ext)
 from setuptools.extension import Extension
-from .utils import at_path
 from . import shell
 
 __all__ = [
@@ -27,11 +26,10 @@ class build_ext(__build_ext):
         output_dir: str, 
         module: str
     ) -> None:
-        with at_path(output_dir):
-            shell.stubgen(
-                '--output', output_dir,
-                '--module', module,
-                '--inspect-mode',
-                '--include-private',
-            )
+        shell.stubgen(
+            '--output', output_dir,
+            '--module', module,
+            '--inspect-mode',
+            '--include-private',
+        )
 
