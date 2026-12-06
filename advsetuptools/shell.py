@@ -25,7 +25,8 @@ def sphinx(*args: str) -> None:
 def stubgen(*args: str) -> None:
     environ["STUBGEN"] = "1"
     try:
-        sg.generate_stubs(sg.parse_options(args))
+        opts = sg.parse_options(list(args))
+        sg.generate_stubs(opts)
     finally:
         environ.pop("STUBGEN", None)
 
