@@ -15,6 +15,7 @@ from .cpp_ext import (
     _include_dirs as include_dirs,
     _extra_link_args as extra_link_args,
     _cpp_libs as cpp_libs,
+    PYBIND11,
 )
 
 __all__ = [
@@ -32,6 +33,7 @@ __all__ = [
     "include_dirs",
     "extra_link_args",
     "cpp_libs",
+    "PYBIND11",
 ]
 
 #============================================================================================

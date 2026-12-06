@@ -9,6 +9,10 @@ if TYPE_CHECKING:
 
 #========================================================
 
+PYBIND11 = Path(__file__).parent / "include"
+
+#========================================================
+
 _extra_compile_args: list[str]
 if platform == "win32":
     _extra_compile_args = ["/std:c++20", "/EHsc"]
@@ -26,7 +30,7 @@ _extra_link_args: list[str] = []
 #========================================================
 
 _include_dirs: list[str] = [
-    (Path(__file__).parent / "include").as_posix(),
+    PYBIND11.as_posix(),
     st.find_packages('.')[0],
 ]
 
