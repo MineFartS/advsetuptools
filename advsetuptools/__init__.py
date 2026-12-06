@@ -1,7 +1,6 @@
 #============================================================================================
 # Exports
 
-from .utils import at_path, is_pkg_installed
 from .git import update_submodule
 from .setuptools import setup
 from .cpp_ext import cpp_ext
@@ -15,8 +14,6 @@ from .cpp_ext import (
 )
 
 __all__ = [
-    "at_path",
-    "is_pkg_installed",
     "update_submodule",
     "setup",
     "cpp_ext",
