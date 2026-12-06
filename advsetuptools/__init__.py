@@ -10,11 +10,8 @@ from .sphinx import Sphinx
 from .utils import at_path
 
 from .cpp_ext import (
-    _extra_compile_args as extra_compile_args,
-    _extra_objects as extra_objects,
-    _include_dirs as include_dirs,
-    _extra_link_args as extra_link_args,
     _cpp_libs as cpp_libs,
+    defkw as cpp_lib_defkw,
     PYBIND11,
 )
 
@@ -28,11 +25,8 @@ __all__ = [
     "cpp_ext",
     "cpp_lib",
     "Sphinx",
-    "extra_compile_args",
-    "extra_objects",
-    "include_dirs",
-    "extra_link_args",
     "cpp_libs",
+    "cpp_lib_defkw",
     "PYBIND11",
 ]
 

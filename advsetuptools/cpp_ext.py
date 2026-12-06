@@ -1,5 +1,7 @@
+from collections import defaultdict
 from typing import TYPE_CHECKING
 from itertools import chain
+from copy import deepcopy
 from sys import platform
 from pathlib import Path
 import setuptools as st
@@ -13,23 +15,17 @@ PYBIND11 = Path(__file__).parent / "include"
 
 #========================================================
 
-_extra_compile_args: list[str]
+defkw: defaultdict[str, list[str]] = defaultdict(list)
+"""Default setuptools.Extension kwargs"""
+
+# extra_compile_args
 if platform == "win32":
-    _extra_compile_args = ["/std:c++20", "/EHsc"]
+    defkw['extra_compile_args'] += "/std:c++20", "/EHsc"
 else:
-    _extra_compile_args = ["-std=c++20", "-fvisibility=hidden"]
+    defkw['extra_compile_args'] + "-std=c++20", "-fvisibility=hidden"
 
-#========================================================
-
-_extra_objects: list[str] = []
-
-#========================================================
-
-_extra_link_args: list[str] = []
-
-#========================================================
-
-_include_dirs: list[str] = [
+# include_dirs
+defkw['include_dirs'] = [
     PYBIND11.as_posix(),
     st.find_packages('.')[0],
 ]
@@ -47,35 +43,26 @@ class cpp_ext:
         cpp_libs: list['cpp_lib'] = [],
     ) -> None:
 
-        self.cpp_path = Path(cpp_path)
-        self.root = self.cpp_path.parent
+        kw = deepcopy(defkw)
+
+        cpp_path = Path(cpp_path)
+        self.root = cpp_path.parent
         
-        self.name = self.cpp_path.as_posix().rsplit('.', 1)[0].replace('/', '.')
+        self.name = cpp_path.as_posix().rsplit('.', 1)[0].replace('/', '.')
 
-        self.extra_compile_args = _extra_compile_args.copy()
-        self.extra_link_args = _extra_link_args.copy()
-        self.extra_objects = _extra_objects.copy()
+        kw['include_dirs'] += cpp_path.parent.as_posix(),
 
-        self.include_dirs = [
-            self.root.as_posix(),
-            *_include_dirs,
-        ]
-
-        self.sources = [
-            self.cpp_path.as_posix(), 
-        ]
+        kw['sources'] += cpp_path.as_posix(),
 
         for lib in chain(_cpp_libs, cpp_libs):
-            lib.run(self)
+            lib.run(kw)
+
+        kw['extra_objects'] = self.glob(*kw['extra_objects'])
 
         self.ext = st.Extension(
             name = self.name,
             language = 'c++',
-            extra_objects = self.glob(*self.extra_objects),
-            include_dirs = self.include_dirs,
-            sources = self.sources,
-            extra_link_args = self.extra_link_args,
-            extra_compile_args = self.extra_compile_args,
+            **kw
         )
 
     def glob(self, *pats:str) -> list[str]:

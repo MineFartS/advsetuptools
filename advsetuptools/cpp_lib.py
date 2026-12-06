@@ -16,12 +16,11 @@ class cpp_lib:
 
     *hwinfo/hwinfo.py*
     ```
-    from advsetuptools import cpp_ext
     from sys import platform
 
-    def run(ext: cpp_ext) -> None:
+    def run(kw: dict) -> None:
         if platform in ["linux", "darwin"]:
-            ext.extra_objects += ["hwinfo/*.a"]
+            kw['extra_objects'] += ["hwinfo/*.a"]
     ```
 
     *setup.py*
