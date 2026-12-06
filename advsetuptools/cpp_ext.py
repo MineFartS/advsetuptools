@@ -1,4 +1,5 @@
 from typing import TYPE_CHECKING
+from itertools import chain
 from sys import platform
 from pathlib import Path
 import setuptools as st
@@ -39,12 +40,6 @@ class cpp_ext:
 
     def __init__(self,
         cpp_path: str|Path,
-        *,
-        extra_objects: list[str] = [],
-        include_dirs: list[str] = [],
-        sources: list[str] = [],
-        extra_link_args: list[str] = [],
-        extra_compile_args: list[str] = [],
         cpp_libs: list['cpp_lib'] = [],
     ) -> None:
 
@@ -52,39 +47,21 @@ class cpp_ext:
         self.root = self.cpp_path.parent
         
         self.name = self.cpp_path.as_posix().rsplit('.', 1)[0].replace('/', '.')
-        
-        self.extra_objects = [
-            *extra_objects,
-            *_extra_objects,
-        ]
+
+        self.extra_compile_args = _extra_compile_args.copy()
+        self.extra_link_args = _extra_link_args.copy()
+        self.extra_objects = _extra_objects.copy()
 
         self.include_dirs = [
             self.root.as_posix(),
-            *include_dirs,
             *_include_dirs,
         ]
 
         self.sources = [
             self.cpp_path.as_posix(), 
-            *sources,
         ]
 
-        self.extra_link_args = [
-            *extra_link_args,
-            *_extra_link_args,
-        ]
-
-        self.extra_compile_args = [
-            *extra_compile_args,
-            *_extra_compile_args,
-        ]
-
-        self.cpp_libs = [
-            *cpp_libs,
-            *_cpp_libs,
-        ]
-
-        for lib in self.cpp_libs:
+        for lib in chain(_cpp_libs, cpp_libs):
             lib.run(self)
 
         self.ext = st.Extension(
