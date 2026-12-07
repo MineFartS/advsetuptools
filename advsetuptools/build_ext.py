@@ -16,8 +16,11 @@ class build_ext(__build_ext):
     def run(self) -> None:
         super().run()
         for ext in self.extensions:
-            self.generate_stubs(Path(self.build_lib), ext)
-            self.generate_stubs(Path.cwd(), ext)
+            try:
+                self.generate_stubs(Path(self.build_lib), ext)
+                self.generate_stubs(Path.cwd(), ext)
+            except ImportError as e:
+                print(e)
 
     def generate_stubs(self,
         output_dir: Path,
