@@ -31,12 +31,6 @@ defkw['include_dirs'] = [
 
 #========================================================
 
-def glob2(root:Path, pats:list[str]) -> list[str]:
-    paths: list[Path] = []
-    for pat in pats:
-        paths += root.glob(pat)
-    return [p.as_posix() for p in paths]
-
 class cpp_ext(st.Extension):
 
     def __init__(self,
@@ -56,8 +50,6 @@ class cpp_ext(st.Extension):
 
         for lib in cpp_libs:
             lib.run(kw)
-
-        kw['extra_objects'] = glob2(cpp_path.parent, kw['extra_objects'])
 
         super().__init__(
             name = self.name,
