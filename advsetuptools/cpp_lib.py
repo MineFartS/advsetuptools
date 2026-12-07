@@ -4,6 +4,7 @@ from importlib.util import (
     module_from_spec
 )
 from pathlib import Path
+from sys import modules
 
 __all__ = [
     "remote_import",
@@ -13,9 +14,10 @@ __all__ = [
 if TYPE_CHECKING:
     from .cpp_ext import cpp_ext
 
-def remote_import(file: Path):
-    spec = spec_from_file_location(file.stem, file)
+def remote_import(name:str, file:str|Path):
+    spec = spec_from_file_location(name, file)
     mod = module_from_spec(spec)
+    modules[name] = mod
     spec.loader.exec_module(mod)
     return mod
 
@@ -51,7 +53,10 @@ class cpp_lib:
 
     def __init__(self, file:str|Path) -> None:
         self.file = Path(file)
-        self.mod = remote_import(self.file)
+        self.mod = remote_import(
+            name = self.file.stem,
+            file = self.file
+        )
 
     def run(self, ext:'cpp_ext') -> None:
         self.mod.run(ext)
