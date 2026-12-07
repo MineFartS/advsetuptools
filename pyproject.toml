@@ -12,9 +12,7 @@ dependencies = [
     "sphinx==9.1.1",
     "sphinx-autodoc2; python_version <= '3.13'",
     "sphinx-autodoc2 @ git+https://github.com/MineFartS/sphinx-autodoc2 ; python_version >= '3.14'",
+    "pybind20 @ git+https://github.com/MineFartS/pybind20@fca45d2",
 ]
 dynamic = ["version",]
-
-[tool.setuptools]
-include-package-data = true
 

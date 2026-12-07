@@ -1,5 +1,6 @@
 from collections import defaultdict
 from typing import TYPE_CHECKING
+from pybind20 import get_include
 from copy import deepcopy
 from sys import platform
 from pathlib import Path
@@ -7,10 +8,6 @@ import setuptools as st
 
 if TYPE_CHECKING:
     from .cpp_lib import cpp_lib
-
-#========================================================
-
-PYBIND11 = Path(__file__).parent / "include"
 
 #========================================================
 
@@ -25,7 +22,7 @@ else:
 
 # include_dirs
 defkw['include_dirs'] = [
-    PYBIND11.as_posix(),
+    get_include(),
     st.find_packages('.')[0],
 ]
 

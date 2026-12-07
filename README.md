@@ -12,7 +12,7 @@ pip install "advsetuptools @ git+https://github.com/MineFartS/advsetuptools"
 ---
 ## Features:
 
-- Advanced pybind11 behavior and syntax
+- Advanced pybind20 behavior and syntax
 
 - Automatic `.pyi` stub generation *([mypy](https://github.com/python/mypy))*
 
