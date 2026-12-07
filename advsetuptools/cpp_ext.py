@@ -21,7 +21,7 @@ defkw: defaultdict[str, list[str]] = defaultdict(list)
 if platform == "win32":
     defkw['extra_compile_args'] += "/std:c++20", "/EHsc"
 else:
-    defkw['extra_compile_args'] + "-std=c++20", "-fvisibility=hidden"
+    defkw['extra_compile_args'] += "-std=c++20", "-fvisibility=hidden"
 
 # include_dirs
 defkw['include_dirs'] = [
