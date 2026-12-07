@@ -1,5 +1,6 @@
 from setuptools.command.build_ext import (build_ext as __build_ext)
 from setuptools.extension import Extension
+from pathlib import Path
 from . import shell
 
 __all__ = [
@@ -21,8 +22,7 @@ class build_ext(__build_ext):
 
             self.generate_stubs('.', ext.name)
 
-    @staticmethod
-    def generate_stubs(
+    def generate_stubs(self,
         output_dir: str, 
         module: str
     ) -> None:
@@ -31,5 +31,6 @@ class build_ext(__build_ext):
             '--module', module,
             '--inspect-mode',
             '--include-private',
+            PYTHONPATH = Path(self.build_lib).resolve().as_posix(),
         )
 
