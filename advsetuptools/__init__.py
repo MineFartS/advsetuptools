@@ -1,10 +1,10 @@
 #============================================================================================
 # Exports
 
+from .cpp_lib import cpp_lib, remote_import
 from .git import update_submodule
 from .setuptools import setup
 from .cpp_ext import cpp_ext
-from .cpp_lib import cpp_lib
 from .sphinx import Sphinx
 from . import shell
 
@@ -14,10 +14,11 @@ from .cpp_ext import (
 )
 
 __all__ = [
+    "cpp_lib",
+    "remote_import",
     "update_submodule",
     "setup",
     "cpp_ext",
-    "cpp_lib",
     "Sphinx",
     "shell",
     "cpp_lib_defkw",
