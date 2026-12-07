@@ -1,4 +1,5 @@
 from subprocess import check_call
+from unittest.mock import patch
 from mypy import stubgen as sg
 from sys import executable
 from os import environ
@@ -22,11 +23,9 @@ def sphinx(*args: str) -> None:
     if result != 0:
         raise RuntimeError(f'{result=}')
 
-def stubgen(*args: str) -> None:
-    environ["STUBGEN"] = "1"
-    try:
+def stubgen(*args:str, **env_patch:str) -> None:
+    env_patch["STUBGEN"] = "1"
+    with patch.dict(environ, env_patch):
         opts = sg.parse_options(list(args))
         sg.generate_stubs(opts)
-    finally:
-        environ.pop("STUBGEN", None)
 
