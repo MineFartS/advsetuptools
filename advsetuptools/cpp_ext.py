@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from collections import defaultdict
 from typing import TYPE_CHECKING
 from pybind20 import get_include

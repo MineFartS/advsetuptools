@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from subprocess import check_call
 from unittest.mock import patch
 from mypy import stubgen as sg

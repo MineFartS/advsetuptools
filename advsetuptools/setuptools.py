@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from setuptools.command.build import (build as _build)
 from setuptools import (setup as _setup)
 from sphinx.errors import ConfigError

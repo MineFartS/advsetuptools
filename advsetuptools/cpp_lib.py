@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import TYPE_CHECKING
 from importlib.util import (
     spec_from_file_location,

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from sphinx.application import Sphinx as _Sphinx
 from ghp_import import ghp_import
 from datetime import datetime
