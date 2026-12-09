@@ -4,8 +4,8 @@
 # Exports
 
 from .setuptools import cpp_lib, cpp_ext, setup, cpp_lib_defkw
+from .utils import remote_import, fmt_pkg_name
 from .git import update_submodule
-from .utils import remote_import
 from .sphinx import Sphinx
 from . import shell
 
@@ -15,8 +15,9 @@ __all__ = [
     "cpp_ext",
     "setup",
     "cpp_lib_defkw",
-    "update_submodule",
     "remote_import",
+    "fmt_pkg_name",
+    "update_submodule",
     "Sphinx",
     "shell",
 ]
