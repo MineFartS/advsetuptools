@@ -2,10 +2,12 @@
 
 from .cpp_ext import cpp_ext, defkw as cpp_lib_defkw
 from .cpp_lib import cpp_lib, remote_import
-from setuptools import (setup as _setup)
-from .build_ext import build_ext
+from setuptools import setup as _setup
 from typing import Iterable
 from datetime import date
+
+from .bdist_wheel import bdist_wheel
+from .build_ext import build_ext
 from .build import build
 
 __all__ = [
@@ -21,6 +23,7 @@ def setup(*,
 ):
     return _setup(
         cmdclass = {
+            'bdist_wheel': bdist_wheel,
             'build_ext': build_ext,
             'build': build,
         },
