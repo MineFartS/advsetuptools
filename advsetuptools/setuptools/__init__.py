@@ -1,14 +1,12 @@
 # Copyright (c) 2026 Phil Hunt
 
-from setuptools.command.build import (build as _build)
 from .cpp_ext import cpp_ext, defkw as cpp_lib_defkw
 from .cpp_lib import cpp_lib, remote_import
 from setuptools import (setup as _setup)
-from sphinx.errors import ConfigError
 from .build_ext import build_ext
-from ..sphinx import Sphinx
 from typing import Iterable
 from datetime import date
+from .build import build
 
 __all__ = [
     "cpp_lib",
@@ -17,14 +15,6 @@ __all__ = [
     "cpp_lib_defkw",
     "setup",
 ]
-
-class build(_build):
-    def run(self) -> None:
-        super().run()
-        try:
-            Sphinx('.', True).build()
-        except ConfigError as e:
-            print(e)
 
 def setup(*,
     cpp_exts: Iterable[cpp_ext] = [],
