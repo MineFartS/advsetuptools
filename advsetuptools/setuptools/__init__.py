@@ -7,6 +7,7 @@ from setuptools import (setup as _setup)
 from sphinx.errors import ConfigError
 from .build_ext import build_ext
 from ..sphinx import Sphinx
+from typing import Iterable
 from datetime import date
 
 __all__ = [
@@ -25,13 +26,15 @@ class build(_build):
         except ConfigError as e:
             print(e)
 
-def setup(*ext_modules:cpp_ext):
+def setup(*,
+    cpp_exts: Iterable[cpp_ext] = [],
+):
     return _setup(
         cmdclass = {
             'build_ext': build_ext,
             'build': build,
         },
-        ext_modules = list(ext_modules),
+        ext_modules = list(cpp_exts),
         version = date.today().isoformat().replace('-', '.'),
     )
 
