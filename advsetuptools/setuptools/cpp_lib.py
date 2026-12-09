@@ -1,27 +1,16 @@
 # Copyright (c) 2026 Phil Hunt
 
+from ..utils import remote_import
 from typing import TYPE_CHECKING
-from importlib.util import (
-    spec_from_file_location,
-    module_from_spec
-)
 from pathlib import Path
-from sys import modules
 
 __all__ = [
-    "remote_import",
     "cpp_lib",
 ]
 
 if TYPE_CHECKING:
     from .cpp_ext import cpp_ext
 
-def remote_import(name:str, file:str|Path):
-    spec = spec_from_file_location(name, file)
-    mod = module_from_spec(spec)
-    modules[name] = mod
-    spec.loader.exec_module(mod)
-    return mod
 
 class cpp_lib:
     """
