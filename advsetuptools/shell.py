@@ -1,8 +1,9 @@
 # Copyright (c) 2026 Phil Hunt
 
-from subprocess import check_call
+from subprocess import check_call, STDOUT
 from unittest.mock import patch
 from mypy import stubgen as sg
+from .utils import nstdout
 from sys import executable
 from os import environ
 
@@ -11,6 +12,7 @@ __all__ = [
     "git",
     "sphinx",
     "stubgen",
+    "nuitka",
 ]
 
 def pip(*args: str) -> None:
@@ -30,4 +32,12 @@ def stubgen(*args:str, **env_patch:str) -> None:
     with patch.dict(environ, env_patch):
         opts = sg.parse_options(list(args))
         sg.generate_stubs(opts)
+
+def nuitka(*args: str) -> None:
+    with nstdout() as out:
+        check_call(
+            [executable, "-m", "nuitka", *args],
+            stdout = out,
+            stderr = STDOUT,
+        )
 
