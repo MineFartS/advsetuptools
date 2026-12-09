@@ -25,7 +25,7 @@ else:
 # include_dirs
 defkw['include_dirs'] = [
     get_include(),
-    st.find_packages('.')[0],
+    *st.find_packages('.'),
 ]
 
 #========================================================
