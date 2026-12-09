@@ -1,3 +1,4 @@
+from pypi_json import PyPIJSON, ProjectMetadata
 from packaging.requirements import Requirement
 from typing import Literal, overload
 from importlib.util import (
@@ -10,6 +11,7 @@ from sys import modules
 __all__ = [
     "remote_import",
     "fmt_pkg_name",
+    "get_pkg_metadata",
 ]
 
 #===========================================================================
@@ -45,6 +47,31 @@ def fmt_pkg_name(name:str|None|list[str], fmt:_Fmt):
             return _name.replace("_", "-")
         case '_':
             return _name.replace("-", "_")
+
+#===========================================================================
+
+def get_pkg_metadata(req_str: str) -> ProjectMetadata:
+
+    req = Requirement(req_str)
+
+    with PyPIJSON() as client:
+        
+        metadata = client.get_metadata(req.name)
+
+        if req.specifier:
+
+            versions = dict.fromkeys(filter(
+                req.specifier.contains,
+                metadata.releases.keys(),
+            ))
+
+            metadata.releases.clear()
+            metadata.releases.update(versions)
+
+        return client.get_metadata(
+            project = req.name,
+            version = metadata.get_latest_version(),
+        )
 
 #===========================================================================
 

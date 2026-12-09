@@ -3,20 +3,21 @@
 #============================================================================================
 # Exports
 
+from .utils import remote_import, fmt_pkg_name, get_pkg_metadata
 from .setuptools import cpp_lib, cpp_ext, setup, cpp_lib_defkw
-from .utils import remote_import, fmt_pkg_name
 from .git import update_submodule
 from .sphinx import Sphinx
 from . import shell
 
 
 __all__ = [
+    "remote_import",
+    "fmt_pkg_name",
+    "get_pkg_metadata",
     "cpp_lib",
     "cpp_ext",
     "setup",
     "cpp_lib_defkw",
-    "remote_import",
-    "fmt_pkg_name",
     "update_submodule",
     "Sphinx",
     "shell",
