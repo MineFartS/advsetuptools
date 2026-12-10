@@ -1,16 +1,12 @@
 # Copyright (c) 2026 Phil Hunt
 
 from subprocess import check_call
-from unittest.mock import patch
-from mypy import stubgen as sg
 from sys import executable
-from os import environ
 
 __all__ = [
     "pip",
     "git",
     "sphinx",
-    "stubgen",
     "nuitka",
 ]
 
@@ -25,12 +21,6 @@ def sphinx(*args: str) -> None:
     result = main(args)
     if result != 0:
         raise RuntimeError(f'{result=}')
-
-def stubgen(*args:str, **env_patch:str) -> None:
-    env_patch["STUBGEN"] = "1"
-    with patch.dict(environ, env_patch):
-        opts = sg.parse_options(list(args))
-        sg.generate_stubs(opts)
 
 def nuitka(*args: str) -> None:
     check_call([executable, "-m", "nuitka", *args])
