@@ -37,23 +37,23 @@ class cpp_ext(st.Extension):
         *cpp_libs: 'cpp_lib',
     ) -> None:
 
-        self.kw = deepcopy(defkw)
+        kw = deepcopy(defkw)
 
         cpp_path = Path(cpp_path)
         
         self.name = cpp_path.as_posix().rsplit('.', 1)[0].replace('/', '.')
 
-        self.kw['include_dirs'] += cpp_path.parent.as_posix(),
+        kw['include_dirs'] += cpp_path.parent.as_posix(),
 
-        self.kw['sources'] += cpp_path.as_posix(),
+        kw['sources'] += cpp_path.as_posix(),
 
         for lib in cpp_libs:
-            lib.run(self.kw)
+            lib.run(kw)
 
         super().__init__(
             name = self.name,
             language = 'c++',
-            **self.kw
+            **kw
         )
 
 #========================================================
