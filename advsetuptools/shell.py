@@ -7,7 +7,6 @@ __all__ = [
     "pip",
     "git",
     "sphinx",
-    "nuitka",
 ]
 
 def pip(*args: str) -> None:
@@ -21,7 +20,4 @@ def sphinx(*args: str) -> None:
     result = main(args)
     if result != 0:
         raise RuntimeError(f'{result=}')
-
-def nuitka(*args: str) -> None:
-    check_call([executable, "-m", "nuitka", *args])
 

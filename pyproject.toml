@@ -15,7 +15,6 @@ dependencies = [
     "pybind20==3.1.0",
     "packaging==26.4",
     "pypi-json==0.5.0.post1",
-    "Nuitka==4.4.2",
 ]
 dynamic = ["version",]
 
