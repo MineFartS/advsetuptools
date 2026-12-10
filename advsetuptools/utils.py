@@ -36,7 +36,8 @@ def fmt_pkg_name(name:str|None|list[str], fmt:_Fmt):
         return []
     
     if isinstance(name, list):
-        return [fmt_pkg_name(n, fmt) for n in name]
+        names = [fmt_pkg_name(n, fmt) for n in name]
+        return list(dict.fromkeys(names))
     
     _name = Requirement(name).name.lower()
     match fmt:
