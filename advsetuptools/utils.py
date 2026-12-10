@@ -2,15 +2,13 @@ from importlib.util import spec_from_file_location, module_from_spec
 from pypi_json import PyPIJSON, ProjectMetadata
 from packaging.requirements import Requirement
 from typing import Literal, overload
-from sys import modules, platform
-from io import BufferedWriter
 from pathlib import Path
+from sys import modules
 
 __all__ = [
     "remote_import",
     "fmt_pkg_name",
     "get_pkg_metadata",
-    "nstdout",
 ]
 
 #===========================================================================
@@ -71,15 +69,6 @@ def get_pkg_metadata(req_str: str) -> ProjectMetadata:
             project = req.name,
             version = metadata.get_latest_version(),
         )
-
-#===========================================================================
-
-def nstdout() -> BufferedWriter:
-    "Non-Standard Output Buffer"
-    if platform == 'win32':
-        return open("CONOUT$", "wb")
-    else:
-        return open("/dev/tty", "wb")
 
 #===========================================================================
 

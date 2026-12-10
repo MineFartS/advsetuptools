@@ -1,9 +1,8 @@
 # Copyright (c) 2026 Phil Hunt
 
-from subprocess import check_call, STDOUT
+from subprocess import check_call
 from unittest.mock import patch
 from mypy import stubgen as sg
-from .utils import nstdout
 from sys import executable
 from os import environ
 
@@ -34,10 +33,5 @@ def stubgen(*args:str, **env_patch:str) -> None:
         sg.generate_stubs(opts)
 
 def nuitka(*args: str) -> None:
-    with nstdout() as out:
-        check_call(
-            [executable, "-m", "nuitka", *args],
-            stdout = out,
-            stderr = STDOUT,
-        )
+    check_call([executable, "-m", "nuitka", *args])
 
