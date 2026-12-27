@@ -9,7 +9,7 @@ from pathlib import Path
 import setuptools as st
 
 if TYPE_CHECKING:
-    from .cpp_lib import cpp_lib
+    from ..setuptools.cpp_lib import cpp_lib
 
 #========================================================
 

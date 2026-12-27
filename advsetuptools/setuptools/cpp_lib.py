@@ -9,7 +9,7 @@ __all__ = [
 ]
 
 if TYPE_CHECKING:
-    from .cpp_ext import cpp_ext
+    from ..ext.cpp import cpp_ext
 
 
 class cpp_lib:
