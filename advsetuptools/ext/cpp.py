@@ -11,6 +11,11 @@ import setuptools as st
 if TYPE_CHECKING:
     from ..setuptools.cpp_lib import cpp_lib
 
+__all__ = [
+    "defkw",
+    "cpp_ext",
+]
+
 #========================================================
 
 defkw: defaultdict[str, list[str]] = defaultdict(list)
