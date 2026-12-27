@@ -2,6 +2,11 @@
 
 from Cython.Build import cythonize
 from setuptools import Extension
+from os import getcwd, makedirs
+from tempfile import mkdtemp
+from atexit import register
+from shutil import rmtree
+from pathlib import Path
 
 __all__ = [
     "cpy_ext",
@@ -11,11 +16,16 @@ _compiler_directives = {
     "language_level": "3"
 }
 
+makedirs("build", exist_ok=True)
+_build_dir = Path(mkdtemp(prefix="cython_", dir='build')).absolute()
+register(rmtree, _build_dir, ignore_errors=True)
+
 class cpy_ext(Extension):
 
     def __init__(self, path:str) -> None:
         self.__dict__ |= cythonize(
             module_list = [path],
+            build_dir = _build_dir.relative_to(getcwd()),
             compiler_directives = _compiler_directives,
         )[0].__dict__
 
