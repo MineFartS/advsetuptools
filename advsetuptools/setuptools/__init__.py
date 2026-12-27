@@ -1,6 +1,5 @@
 # Copyright (c) 2026 Phil Hunt
 
-from .cpp_lib import cpp_lib, remote_import
 from setuptools import (setup as _setup)
 from .build_ext import build_ext
 from typing import Iterable
@@ -12,8 +11,6 @@ if TYPE_CHECKING:
     from ..ext.cpp import cpp_ext
 
 __all__ = [
-    "cpp_lib",
-    "remote_import",
     "setup",
 ]
 

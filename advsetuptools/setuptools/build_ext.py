@@ -3,7 +3,7 @@
 from setuptools.command.build_ext import (build_ext as __build_ext)
 from mypy.stubgenc import generate_stub_for_c_module
 from setuptools.extension import Extension
-from .cpp_lib import remote_import
+from ..utils import remote_import
 from pathlib import Path
 
 __all__ = [

@@ -3,17 +3,18 @@
 #============================================================================================
 # Exports
 
-from .setuptools import cpp_lib, cpp_ext, setup, cpp_lib_defkw
+from .ext import cpp_ext, cpp_lib, cpp_lib_defkw
 from .git import update_submodule
+from .setuptools import setup
 from .sphinx import Sphinx
 from . import shell, utils
 
 __all__ = [
-    "cpp_lib",
     "cpp_ext",
-    "setup",
+    "cpp_lib",
     "cpp_lib_defkw",
     "update_submodule",
+    "setup",
     "Sphinx",
     "shell",
     "utils",
