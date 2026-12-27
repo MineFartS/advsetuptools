@@ -2,7 +2,6 @@
 
 from setuptools import (setup as _setup)
 from .build_ext import build_ext
-from typing import Iterable
 from datetime import date
 from .build import build
 
@@ -14,15 +13,13 @@ __all__ = [
     "setup",
 ]
 
-def setup(*,
-    cpp_exts: Iterable['cpp_ext'] = [],
-):
+def setup(*ext_modules: 'cpp_ext'):
     return _setup(
         cmdclass = {
             'build_ext': build_ext,
             'build': build,
         },
-        ext_modules = list(cpp_exts),
+        ext_modules = list(ext_modules),
         version = date.today().isoformat().replace('-', '.'),
     )
 
