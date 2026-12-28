@@ -24,11 +24,12 @@ class cpy_ext(Extension):
 
     def __init__(self, path:str) -> None:
         self.path = path
-        self.__dict__ |= cythonize(
+        ext = cythonize(
             module_list = [path],
             build_dir = _build_dir.relative_to(getcwd()),
             compiler_directives = _compiler_directives,
-        )[0].__dict__
+        )[0]
+        super().__init__(ext)
 
     def generate_stubs(self, target:Path) -> None:
         pass
