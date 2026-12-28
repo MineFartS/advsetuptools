@@ -16,6 +16,11 @@ __all__ = [
 
 class build_ext(__build_ext):
 
+    I: 'build_ext' = None
+    def __new__(cls, *_):
+        cls.I = super().__new__(cls)
+        return cls.I
+
     extensions: list[Extension]
     build_lib: str
 
