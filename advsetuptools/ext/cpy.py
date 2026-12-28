@@ -30,6 +30,6 @@ class cpy_ext(Extension):
             compiler_directives = _compiler_directives,
         )[0].__dict__
 
-    def generate_stubs(self, target:str) -> None:
+    def generate_stubs(self, target:Path) -> None:
         pass
 

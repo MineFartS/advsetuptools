@@ -65,9 +65,9 @@ class cpp_ext(st.Extension):
     def path(self) -> str:
         return build_ext.I.get_ext_fullpath(self.name)
 
-    def generate_stubs(self, target:str) -> None:
+    def generate_stubs(self, target:Path) -> None:
         generate_stub_for_c_module(
-            target = target,
+            target = target.as_posix(),
             known_modules = [self.name],
             module_name = self.name,
             include_private = True,

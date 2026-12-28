@@ -28,17 +28,10 @@ class build_ext(__build_ext):
         super().run()
         for ext in self.extensions:
             try:
-                self.generate_stubs(Path(self.build_lib), ext)
-                self.generate_stubs(Path.cwd(), ext)
+                remote_import(ext.name, ext.path)
+                fname = ext.name.replace('.', '/') + '.pyi'
+                ext.generate_stubs(Path(self.build_lib) / fname)
+                ext.generate_stubs(Path.cwd() / fname)
             except ImportError as e:
                 print(e)
-
-    def generate_stubs(self,
-        output_dir: Path,
-        ext: Extension,
-    ) -> None:
-        remote_import(ext.name, ext.path)
-        ext.generate_stubs(
-            target = (output_dir / (ext.name.replace('.', '/') + '.pyi')).as_posix(),
-        )
 
