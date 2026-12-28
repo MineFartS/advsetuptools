@@ -2,13 +2,14 @@
 
 from mypy.stubgenc import generate_stub_for_c_module
 from ..setuptools.build_ext import build_ext
+from setuptools import find_packages
 from collections import defaultdict
 from ..utils import remote_import
 from pybind20 import get_include
 from copy import deepcopy
 from sys import platform
 from pathlib import Path
-import setuptools as st
+from . import Extension
 
 __all__ = [
     "defkw",
@@ -30,12 +31,12 @@ else:
 # include_dirs
 defkw['include_dirs'] = [
     get_include(),
-    *st.find_packages('.'),
+    *find_packages('.'),
 ]
 
 #========================================================
 
-class cpp_ext(st.Extension):
+class cpp_ext(Extension):
 
     def __init__(self,
         cpp_path: str|Path,

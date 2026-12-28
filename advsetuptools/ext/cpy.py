@@ -1,12 +1,12 @@
 # Copyright (c) 2026 Phil Hunt
 
 from Cython.Build import cythonize
-from setuptools import Extension
 from os import getcwd, makedirs
 from tempfile import mkdtemp
 from atexit import register
 from shutil import rmtree
 from pathlib import Path
+from . import Extension
 
 __all__ = [
     "cpy_ext",

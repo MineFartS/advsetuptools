@@ -2,13 +2,8 @@
 
 from setuptools.command.build_ext import (build_ext as __build_ext)
 from ..utils import remote_import
-from typing import TYPE_CHECKING
+from ..ext import Extension
 from pathlib import Path
-
-if TYPE_CHECKING:
-    from ..ext.cpp import cpp_ext
-    from ..ext.cpy import cpy_ext
-type Extension = 'cpp_ext | cpy_ext'
 
 __all__ = [
     "build_ext",
