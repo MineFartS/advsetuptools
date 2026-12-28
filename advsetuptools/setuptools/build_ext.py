@@ -1,10 +1,14 @@
 # Copyright (c) 2026 Phil Hunt
 
 from setuptools.command.build_ext import (build_ext as __build_ext)
-from mypy.stubgenc import generate_stub_for_c_module
-from setuptools.extension import Extension
 from ..utils import remote_import
+from typing import TYPE_CHECKING
 from pathlib import Path
+
+if TYPE_CHECKING:
+    from ..ext.cpp import cpp_ext
+    from ..ext.cpy import cpy_ext
+type Extension = 'cpp_ext | cpy_ext'
 
 __all__ = [
     "build_ext",
@@ -32,10 +36,7 @@ class build_ext(__build_ext):
             name = ext.name,
             file = self.get_ext_fullpath(ext.name)
         )
-        generate_stub_for_c_module(
+        ext.generate_stubs(
             target = (output_dir / (ext.name.replace('.', '/') + '.pyi')).as_posix(),
-            known_modules = [ext.name],
-            module_name = ext.name,
-            include_private = True,
         )
 
