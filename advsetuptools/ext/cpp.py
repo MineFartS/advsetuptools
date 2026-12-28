@@ -1,6 +1,7 @@
 # Copyright (c) 2026 Phil Hunt
 
 from mypy.stubgenc import generate_stub_for_c_module
+from ..setuptools.build_ext import build_ext
 from collections import defaultdict
 from ..utils import remote_import
 from pybind20 import get_include
@@ -59,6 +60,10 @@ class cpp_ext(st.Extension):
             language = 'c++',
             **kw
         )
+
+    @property
+    def path(self) -> str:
+        return build_ext.I.get_ext_fullpath(self.name)
 
     def generate_stubs(self, target:str) -> None:
         generate_stub_for_c_module(

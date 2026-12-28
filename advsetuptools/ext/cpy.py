@@ -23,6 +23,7 @@ register(rmtree, _build_dir, ignore_errors=True)
 class cpy_ext(Extension):
 
     def __init__(self, path:str) -> None:
+        self.path = path
         self.__dict__ |= cythonize(
             module_list = [path],
             build_dir = _build_dir.relative_to(getcwd()),

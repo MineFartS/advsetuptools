@@ -37,10 +37,7 @@ class build_ext(__build_ext):
         output_dir: Path,
         ext: Extension,
     ) -> None:
-        remote_import(
-            name = ext.name,
-            file = self.get_ext_fullpath(ext.name)
-        )
+        remote_import(ext.name, ext.path)
         ext.generate_stubs(
             target = (output_dir / (ext.name.replace('.', '/') + '.pyi')).as_posix(),
         )
