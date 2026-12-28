@@ -6,6 +6,7 @@ from setuptools import find_packages
 from collections import defaultdict
 from ..utils import remote_import
 from pybind20 import get_include
+from in_place import InPlace
 from copy import deepcopy
 from sys import platform
 from pathlib import Path
@@ -35,6 +36,8 @@ defkw['include_dirs'] = [
 ]
 
 #========================================================
+
+_conduit_line = "def _pybind11_conduit_v1_(self, *args, **kwargs): ..."
 
 class cpp_ext(Extension):
 
@@ -74,6 +77,8 @@ class cpp_ext(Extension):
             include_private = True,
             include_docstrings = True,
         )
+        with InPlace(target, encoding="utf-8") as f:
+            f.writelines(line for line in f if line.strip() != _conduit_line)
 
 #========================================================
 
