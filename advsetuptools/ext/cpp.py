@@ -66,6 +66,7 @@ class cpp_ext(st.Extension):
             known_modules = [self.name],
             module_name = self.name,
             include_private = True,
+            include_docstrings = True,
         )
 
 #========================================================
