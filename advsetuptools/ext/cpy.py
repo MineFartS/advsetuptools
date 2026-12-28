@@ -1,5 +1,6 @@
 # Copyright (c) 2026 Phil Hunt
 
+from mypy.stubgen import StubSource, generate_stub_for_py_module
 from Cython.Build import cythonize
 from os import getcwd, makedirs
 from tempfile import mkdtemp
@@ -32,5 +33,12 @@ class cpy_ext(Extension):
         super().__init__(ext)
 
     def generate_stubs(self, target:Path) -> None:
-        pass
+        generate_stub_for_py_module(
+            mod = StubSource(self.name, self.path),
+            target = target.as_posix(),
+            include_private = True,
+            inspect = True,
+            include_docstrings = True,
+            all_modules = [self.name],
+        )
 
