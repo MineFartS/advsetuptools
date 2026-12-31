@@ -23,7 +23,6 @@ class build_ext(__build_ext):
         super().run()
         for ext in self.extensions:
             try:
-                remote_import(ext.name, ext.path)
                 fname = ext.name.replace('.', '/') + '.pyi'
                 ext.generate_stubs(Path(self.build_lib) / fname)
                 ext.generate_stubs(Path.cwd() / fname)

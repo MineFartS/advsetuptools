@@ -70,6 +70,9 @@ class cpp_ext(Extension):
         return build_ext.I.get_ext_fullpath(self.name)
 
     def generate_stubs(self, target:Path) -> None:
+
+        remote_import(self.name, self.path)
+
         generate_stub_for_c_module(
             target = target.as_posix(),
             known_modules = [self.name],
@@ -77,6 +80,7 @@ class cpp_ext(Extension):
             include_private = True,
             include_docstrings = True,
         )
+
         with InPlace(target, encoding="utf-8") as f:
             f.writelines(line for line in f if line.strip() != _conduit_line)
 

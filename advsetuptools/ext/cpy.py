@@ -37,7 +37,6 @@ class cpy_ext(Extension):
             mod = StubSource(self.name, self.path),
             target = target.as_posix(),
             include_private = True,
-            inspect = True,
             include_docstrings = True,
             all_modules = [self.name],
         )
