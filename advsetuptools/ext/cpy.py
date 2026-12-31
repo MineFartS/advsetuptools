@@ -1,7 +1,9 @@
 # Copyright (c) 2026 Phil Hunt
 
-from mypy.stubgen import StubSource, generate_stub_for_py_module
+from mypy.stubgen import StubSource, generate_stub_for_py_module, generate_asts_for_modules
+from ..setuptools.build_ext import build_ext
 from Cython.Build import cythonize
+from mypy.options import Options
 from os import getcwd, makedirs
 from tempfile import mkdtemp
 from atexit import register
@@ -33,8 +35,21 @@ class cpy_ext(Extension):
         super().__init__(ext)
 
     def generate_stubs(self, target:Path) -> None:
+
+        source = StubSource(self.name, self.path)
+
+        generate_asts_for_modules(
+            py_modules = [source],
+            parse_only = True,
+            mypy_options = Options().apply_changes({
+                "include_docstrings": True,
+                "mypy_path": [build_ext.I.build_lib],
+            }),
+            verbose = False,
+        )
+
         generate_stub_for_py_module(
-            mod = StubSource(self.name, self.path),
+            mod = source,
             target = target.as_posix(),
             include_private = True,
             include_docstrings = True,
